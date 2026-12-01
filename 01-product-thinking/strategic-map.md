@@ -1,367 +1,64 @@
-Strategic Discovery Map – RouteLogic Velocity
-1. Strategic Crisis (Business Risk)
-
-RouteLogic Velocity is at risk of losing operational credibility with its core users. While enterprise customers continue to value reporting and administrative capabilities, frontline adoption is deteriorating because drivers and dispatchers cannot reliably complete critical tasks. If the company does nothing over the next 12 months, customers may increasingly evaluate leaner routing-focused competitors that provide a more dependable day-to-day experience, putting renewals and expansion revenue at risk.
-
-2. Core Personas
-Primary Persona: Delivery Driver
-
-Goal: Complete deliveries safely, quickly, and accurately.
-
-Success looks like:
-
-Start routes quickly
-Complete stops with minimal interaction
-Access routes regardless of connectivity
-Trust delivery confirmations were recorded
-
-Current behaviors:
-
-Screenshots routes
-Keeps paper manifests
-Texts dispatchers instead of updating the app
-Overrides generated routes
-Secondary Persona: Fleet Dispatcher
+# Strategic Discovery Map: RouteLogic Velocity
 
-Goal: Coordinate routes and react to operational changes in real time.
+## Strategic crisis
 
-Success looks like:
+RouteLogic's enterprise reporting and operational capabilities are valuable, but drivers and dispatchers struggle to trust and use the product during daily operations. If this continues over the next 12 months, customers may move to simpler competitors, putting renewals, new business, revenue, and market share at risk.
 
-Drivers receive updates immediately
-Dashboard reflects reality
-Route changes are visible and acknowledged
+## People and jobs
 
-Current behaviors:
+| Who | Job to be done | Current pain |
+|---|---|---|
+| Delivery drivers | Start routes, complete deliveries, and record proof of delivery quickly and accurately. | Crashes, unreliable offline access, failed uploads, and too many steps make critical work difficult to complete with confidence. |
+| Dispatchers / fleet coordinators | Coordinate routes and respond to changes using current operational information. | Delayed route changes and status updates leave drivers and dispatchers working from different information. |
+| Enterprise stakeholders | Maintain efficient operations and dependable reporting. | Frontline workarounds and low adoption threaten the value of the system of record, despite strong administrative capabilities. |
 
-Uses WhatsApp groups as backup communication
-Calls drivers to confirm status
-Operates around system latency
-Economic Buyer: Operations Manager
+## Evidence-to-outcome map
 
-Goal: Drive operational efficiency while achieving adoption across frontline teams.
+```mermaid
+flowchart TD
+    A["Reliability failures: crashes, offline access and uploads"]
+    B["Delayed route changes and status updates"]
+    C["Multi-screen tasks and hard-to-find actions"]
+    D["Complex navigation and onboarding"]
+    E["Route recommendations miss real-world conditions"]
+    A --> F["Drivers and dispatchers cannot consistently trust or easily use core workflows"]
+    B --> F
+    C --> F
+    D --> F
+    E --> F
+    F --> G["Paper, screenshots, calls, external tools and manual route overrides"]
+    G --> H["Lower adoption and less dependable operational visibility"]
+    H --> I["Risk to customer retention, new business and revenue"]
+    J["Strategic bet: make common tasks faster and dependable while keeping teams synchronized"] --> K["Greater frontline trust and adoption"]
+    K --> L["Fewer workarounds and more reliable operational visibility"]
+    L --> M["Support enterprise retention and competitive position"]
+```
 
-Success looks like:
+The upper path summarizes the discovery evidence and its potential business consequences. The lower path is a **hypothesis**, not a proven causal outcome.
 
-High driver adoption
-Reliable operational data
-Strong renewal justification
+## Discovery themes and priorities
 
-Current concern:
+1. **Reliability and trust:** Route-loss crashes, unreliable offline access, and failed proof-of-delivery uploads disrupt mission-critical work. Users maintain paper manifests and screenshots as backups.
+2. **Synchronization and visibility:** Route reassignments and notifications may not reach drivers promptly, while dispatcher status information can lag. Teams compensate with calls and other communication channels.
+3. **Core workflow efficiency:** Completing deliveries takes multiple screens, and frequent actions are difficult to find. Users prioritize speed and simplicity over additional functionality.
+4. **Product complexity and onboarding:** Feature density obscures essential actions and makes it harder for new users to become productive.
+5. **Routing accuracy:** Recommendations can miss closures, access restrictions, and local knowledge, prompting drivers to override routes.
 
-Powerful reporting exists, but driver experience is creating adoption and renewal risk.
-3. Jobs To Be Done
-Functional Jobs
-Start and execute delivery routes
-Mark deliveries completed
-Capture proof of delivery
-Handle failed deliveries
-Reassign routes dynamically
-Track fleet progress
-Emotional Jobs
-Feel confident the system won't fail during a route
-Trust that work has been recorded correctly
-Avoid frustration during high-pressure deliveries
-Social Jobs
-Be perceived as reliable by customers and dispatchers
-Avoid needing manual corrections or office intervention
-4. Moments of Misery
+Reliability, synchronization, and high-frequency workflow friction are the immediate strategic focus: they directly undermine trust and the ability to execute daily work. Complexity and routing accuracy remain important related opportunities.
 
-The most painful moments occur when users need the platform most:
+## Problem hook
 
-Driver
-Standing at a customer doorstep trying to complete a delivery
-Losing route data after an app crash
-Entering areas with poor connectivity
-Uncertain whether proof-of-delivery uploaded successfully
-Dispatcher
-Reassigning routes during live operations
-Viewing outdated delivery statuses
-Trusting dashboard information that may be delayed
-Operations Manager
-Watching adoption decline despite significant platform investment
-Seeing frontline teams create workarounds outside the product
-5. Workarounds (Strong Signal of Product Failure)
+RouteLogic risks losing customers and revenue because frontline teams cannot trust or quickly complete common logistics tasks, forcing them to rely on workarounds outside the product.
 
-Users have created alternative systems to compensate for platform shortcomings.
+## Strategic bet and value proposition
 
-Drivers
-Paper manifests
-Route screenshots
-Phone calls to dispatch
-Manual route overrides
-Dispatchers
-WhatsApp groups
-Direct phone communication
-Independent route coordination
+**Bet:** If RouteLogic makes common route-execution tasks faster and dependable, while keeping drivers and dispatchers synchronized, frontline trust and adoption will improve, workarounds will decline, and enterprise customers will have stronger reasons to stay.
 
-These workarounds indicate that the platform is no longer the sole source of operational truth.
+**Value proposition:** RouteLogic helps fleet coordinators complete their most common logistics tasks in seconds instead of minutes, reducing operational delays while maintaining the enterprise-grade compliance and reporting their businesses depend on. Drivers also need reliable, simple execution of the tasks that keep those operations moving.
 
-6. Root Cause Themes
-Theme A: Reliability & Trust
+The seconds-versus-minutes improvement and its effect on adoption and retention are goals to validate, not measured results.
 
-Users do not consistently trust the platform to perform critical workflows.
+## Sources
 
-Evidence
-
-Route-loss crashes
-Broken offline experience
-Failed photo uploads
-Manual backup systems
-
-Impact
-
-Reduced confidence
-Operational delays
-Increased support dependency
-Theme B: Real-Time Operations Gap
-
-The platform is not keeping drivers and dispatchers synchronized.
-
-Evidence
-
-Delayed route propagation
-Dashboard status lag
-Missing route change notifications
-
-Impact
-
-Wrong-turn driving
-Dispatcher frustration
-Decreased trust in operational data
-Theme C: Workflow Friction
-
-High-frequency actions require too much effort.
-
-Evidence
-
-Multi-screen delivery confirmation
-Buried core actions
-Difficult failed-delivery reporting
-
-Impact
-
-Slower deliveries
-Off-platform communication
-Reduced productivity
-Theme D: Product Complexity
-
-Feature growth has outpaced usability.
-
-Evidence
-
-Users only leverage a small fraction of available functionality
-New users cannot onboard quickly
-Frequently used actions are increasingly difficult to find
-
-Impact
-
-Lower adoption
-Longer training periods
-Competitive vulnerability
-Theme E: Routing Intelligence Gaps
-
-Optimization recommendations do not consistently reflect operational reality.
-
-Evidence
-
-Road closures ignored
-Loading dock constraints missing
-Local knowledge cannot be retained
-
-Impact
-
-Driver overrides
-Reduced confidence in optimization
-Lower realized efficiency gains
-7. Strategic Opportunity
-Current State
-
-The platform wins primarily on administrative power and reporting visibility.
-
-Emerging Risk
-
-Frontline users increasingly avoid core workflows because of reliability and usability friction.
-
-Strategic Bet
-
-If RouteLogic Velocity becomes the fastest and most reliable tool for completing core route-execution workflows, adoption will increase, operational workarounds will decrease, and enterprise customers will regain confidence in the platform as their system of record.
-
-8. Problem Hook
-
-RouteLogic Velocity risks losing customer renewals because frontline teams no longer trust the platform during mission-critical route execution; drivers and dispatchers are increasingly relying on paper, phone calls, and messaging tools to complete work that should happen inside the product.
-
-9. Value Proposition
-
-For delivery drivers and dispatchers, we will provide a reliable, real-time route execution experience that works online and offline, surfaces critical actions instantly, and keeps operational teams synchronized, because operational trust and frontline adoption are now the primary drivers of customer retention.
-
-
-
-A visual strategy map should show the flow from business risk → user problems → root causes → strategic outcomes. Here's a one-page executive version you can drop directly into Miro, FigJam, PowerPoint, or your final PM project.
-
-┌─────────────────────────────────────────────────────────────────────┐
-│                         BUSINESS OUTCOME                            │
-├─────────────────────────────────────────────────────────────────────┤
-│ Retain enterprise customers and increase frontline adoption         │
-│                                                                     │
-│ Risk: Renewals threatened by poor driver experience despite         │
-│ strong reporting and administrative capabilities                    │
-└─────────────────────────────────────────────────────────────────────┘
-                                  │
-                                  ▼
-
-┌─────────────────────────────────────────────────────────────────────┐
-│                          STRATEGIC GOAL                             │
-├─────────────────────────────────────────────────────────────────────┤
-│ Become the most trusted route execution platform for drivers        │
-│ and dispatchers                                                     │
-└─────────────────────────────────────────────────────────────────────┘
-                                  │
-                 ┌────────────────┼────────────────┐
-                 ▼                ▼                ▼
-
-┌────────────────────┐ ┌────────────────────┐ ┌────────────────────┐
-│ Driver Trust       │ │ Dispatcher Trust   │ │ Operational Trust  │
-└────────────────────┘ └────────────────────┘ └────────────────────┘
-          │                     │                     │
-          ▼                     ▼                     ▼
-
-═══════════════════════════════════════════════════════════════════════
-                        ROOT PROBLEM THEMES
-═══════════════════════════════════════════════════════════════════════
-
-┌─────────────────────────────────────────────────────────────────────┐
-│ 1. Reliability & Stability                                          │
-├─────────────────────────────────────────────────────────────────────┤
-│ • Route-loss crashes                                                 │
-│ • Offline routes unavailable                                         │
-│ • Photo uploads fail silently                                        │
-│ • Users maintain paper backups                                       │
-└─────────────────────────────────────────────────────────────────────┘
-                                  │
-                                  ▼
-                         Users don't trust
-                       the system to survive
-                       mission-critical work
-
-
-┌─────────────────────────────────────────────────────────────────────┐
-│ 2. Real-Time Synchronization                                         │
-├─────────────────────────────────────────────────────────────────────┤
-│ • Route changes arrive late                                          │
-│ • Missing notifications                                               │
-│ • Dashboard status lags                                               │
-│ • Dispatch and drivers see different realities                        │
-└─────────────────────────────────────────────────────────────────────┘
-                                  │
-                                  ▼
-                        Teams rely on phone,
-                         WhatsApp, and manual
-                           coordination
-
-
-┌─────────────────────────────────────────────────────────────────────┐
-│ 3. Workflow Friction                                                 │
-├─────────────────────────────────────────────────────────────────────┤
-│ • 3-step delivery completion                                         │
-│ • Core actions buried in menus                                       │
-│ • Failed delivery difficult to find                                  │
-│ • Excessive navigation for high-frequency tasks                       │
-└─────────────────────────────────────────────────────────────────────┘
-                                  │
-                                  ▼
-                        Users bypass the
-                        intended workflow
-
-
-┌─────────────────────────────────────────────────────────────────────┐
-│ 4. Product Complexity                                                │
-├─────────────────────────────────────────────────────────────────────┤
-│ • Feature overload                                                   │
-│ • Menus inside menus                                                 │
-│ • Slow onboarding                                                    │
-│ • Only a small fraction of functionality is used                     │
-└─────────────────────────────────────────────────────────────────────┘
-                                  │
-                                  ▼
-                          Low adoption and
-                          poor discoverability
-
-
-┌─────────────────────────────────────────────────────────────────────┐
-│ 5. Routing Intelligence Gaps                                         │
-├─────────────────────────────────────────────────────────────────────┤
-│ • Road closures ignored                                               │
-│ • Loading dock constraints missing                                    │
-│ • No learning from local expertise                                    │
-└─────────────────────────────────────────────────────────────────────┘
-                                  │
-                                  ▼
-                      Drivers override recommendations
-                      and distrust optimization
-
-
-═══════════════════════════════════════════════════════════════════════
-                           USER BEHAVIORS
-═══════════════════════════════════════════════════════════════════════
-
-Drivers:
-• Screenshot routes
-• Carry paper manifests
-• Call dispatch
-• Override routing decisions
-
-Dispatchers:
-• Use WhatsApp as operational backup
-• Call drivers directly
-• Verify system status manually
-
-Managers:
-• Question adoption rates
-• Evaluate simpler competitors
-
-
-═══════════════════════════════════════════════════════════════════════
-                          CUSTOMER IMPACT
-═══════════════════════════════════════════════════════════════════════
-
-Lower trust
-        ↓
-Lower adoption
-        ↓
-More off-platform workarounds
-        ↓
-Reduced operational visibility
-        ↓
-Reduced perceived product value
-        ↓
-Renewal risk
-
-Executive Visualization Version
-                  RENEWAL RISK
-                         ▲
-                         │
-               Reduced Product Value
-                         ▲
-                         │
-            Off-Platform Operational Work
-                         ▲
-                         │
-                 Low Frontline Trust
-                         ▲
-     ┌──────────┬────────┼────────┬──────────┐
-     │          │        │        │          │
-Reliability  Sync Lag  Friction  Complexity Routing
-Issues       Issues    Issues    Issues     Gaps
-     │          │        │        │          │
-     └──────────┴────────┴────────┴──────────┘
-                         ▲
-                         │
-          Drivers & Dispatchers Can't
-       Reliably Execute Critical Workflows
-                         ▲
-                         │
-           Strategic Goal: Trusted Route
-                Execution Experience
-
-
-This format aligns well with a PM discovery/project final deliverable because it creates a clear causal chain from evidence → themes → user behavior → business consequences → strategic objective, rather than jumping straight to solutions.
+- [Problem Hook & Value Proposition](problem-hook.md)
+- [AI Synthesis, Product Health & Insights Summary](../02-discovery/ai-synthesis.md)

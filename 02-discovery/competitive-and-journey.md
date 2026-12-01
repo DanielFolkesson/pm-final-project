@@ -1,16 +1,28 @@
-# Competitive Analysis & Journey Map
+Future-state journey
+1. Open stop → 2. Capture proof → 3. Submit → 4. Confirm and continue
 
-> **Module 2 · Lab 2 — ★ Deliverable 2.** Repo file `02-discovery/competitive-and-journey.md` — part of your submission.
-> Do the lab in the **Module 2 · Exercise 2 Guide** (linked from the Module 2 deck), then click **⬇ Download .md** — it saves as this exact file. Commit it here.
-> It becomes the **Competitive Analysis & Journey Map** slide of your Module 6 final deck. Builds on your `ai-synthesis.md` and your Module 1 `problem-hook.md`.
+Open stop
 
-## Responses
+User action: Open the current stop → Find delivery completion immediately.
+Internal state: See the next action → Feel focused.
+Pain point addressed: Surface common tasks → Reduce navigation.
+Capture proof
 
-- **Role, who are you solving for?:** _(not filled in)_
-- **Goal, what is this user ultimately trying to achieve?:** _(not filled in)_
-- **Friction, the main barrier (moment of misery) stopping them:** _(not filled in)_
-- **External tools the user is forced to use:** _(not filled in)_
-- **The process, the 3–5 manual steps they take:** _(not filled in)_
-- **Core frustration, where the process feels most "broken":** _(not filled in)_
-- **The evidence, a quote or behavior from the research:** _(not filled in)_
-- **Journey map, a shareable link or the map file you committed:** _(not filled in)_
+User action: Attach proof to the delivery → Avoid separate records.
+Internal state: See proof attached → Feel assured.
+Pain point addressed: Keep proof with the delivery → Reduce manual backups.
+Submit
+
+User action: Submit proof; save failed uploads for retry → Avoid repeating work.
+Internal state: See pending status → Understand what still needs uploading.
+Pain point addressed: Preserve failed uploads → Prevent lost effort.
+Confirm and continue
+
+User action: See recorded confirmation → Move to the next stop.
+Internal state: Know proof reached the system → Trust completion.
+Pain point addressed: Distinguish pending from recorded → Reduce uncertainty.
+Competitive advantages over manual workarounds
+Integrated capture: Keep proof with the delivery → Reduce paperwork and duplicate entry.
+Clear status: Show pending and recorded states → Reduce uncertainty and confirmation calls.
+Shared visibility: Synchronize delivery status → Reduce reliance on separate records.
+These are proposed benefits to validate, not measured results.

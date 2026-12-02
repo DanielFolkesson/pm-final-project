@@ -1,10 +1,12 @@
-# Competitive Analysis & Journey Map
+Future-state journey
+1. Open stop → 2. Capture proof → 3. Submit → 4. Confirm and continue
 
-> **Module 2 · Lab 2 — ★ Deliverable 2.** Repo file `02-discovery/competitive-and-journey.md` — part of your submission.
-> Do the lab in the **Module 2 · Exercise 2 Guide** (linked from the Module 2 deck), then click **⬇ Download .md** — it saves as this exact file. Commit it here.
-> It becomes the **Competitive Analysis & Journey Map** slide of your Module 6 final deck. Builds on your `ai-synthesis.md` and your Module 1 `problem-hook.md`.
+Open stop
 
-## Responses
+User action: Open the current stop → Find delivery completion immediately.
+Internal state: See the next action → Feel focused.
+Pain point addressed: Surface common tasks → Reduce navigation.
+Capture proof
 
 - **Role, who are you solving for?:** A delivery driver executing routes and recording deliveries.
 - **Goal, what is this user ultimately trying to achieve?:** Complete deliveries quickly and trust that proof of delivery is recorded.

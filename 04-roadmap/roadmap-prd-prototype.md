@@ -31,7 +31,7 @@ Effort estimates are relative pilot estimates for this team, not engineering com
 
 ### NOW · Pilot (4 weeks, 3 accounts)
 
-- **B1 One-Click Compliance Checklist:** Build and test a narrowly scoped, pre-filled compliance form using existing data. Coordinators can review and correct values before submitting; required fields remain mandatory. Photo evidence is optional in the demo; validate actual evidence obligations before a real pilot.
+- **B1 One-Click Compliance Checklist:** Build and test a narrowly scoped, pre-filled compliance form using existing data. Coordinators review and correct values before submitting. In the demo, an all-clear check skips issue details, while reporting an issue requires reasons, notes and a photo; validate actual evidence obligations before a real pilot.
 - **Week 1:** Confirm baseline definitions, required compliance data, and success/guardrail instrumentation with the three accounts.
 - **Weeks 2–3:** Design and implement the pilot flow; test field accuracy and record completeness with coordinators and the CS lead.
 - **Week 4:** Run the pilot, compare average completion time and completion rate with baseline, collect coordinator feedback, and assess guardrails.
@@ -62,7 +62,7 @@ Effort estimates are relative pilot estimates for this team, not engineering com
 
 - **User:** Fleet coordinator completing daily compliance checks.
 - **Need:** Complete required checks quickly while maintaining accurate, auditable records.
-- **Pilot solution:** Pre-fill available known information in the checklist, make required fields clear, and allow review/correction before submission. The mobile demo offers optional photo capture; production evidence requirements remain to be confirmed.
+- **Pilot solution:** Pre-fill available known information in the checklist, make applicable required fields clear, and allow review/correction before submission. The mobile demo requires photo evidence only when reporting an issue; production evidence requirements remain to be confirmed.
 - **Out of scope:** Automated approval, removal of required compliance fields, AI daily-report generation, and broad dashboard redesign.
 - **Success:** Average compliance-check completion time trends toward 7.3 minutes or less, completion improves from the 48% baseline, and guardrails hold.
 - **Open validation:** Confirm the exact timing start/end events, coordinator-specific workaround baseline, and account-level sample size before interpreting results.

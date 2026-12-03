@@ -12,7 +12,7 @@
 - **Primary metric:** Average compliance-check completion time; current baseline 14.6 minutes, proposed pilot target 7.3 minutes or less.
 - **Guardrails:** Manager Compliance CSAT remains at or above 3.9/5; compliance record completeness does not decline.
 - **Constraints:** Two engineers, one designer, one CS lead; four-week pilot across three accounts.
-- **Prototype revision:** The checklist is mobile-first and photo evidence is optional in the demo. Validate actual evidence requirements with compliance stakeholders before a real pilot or release.
+- **Prototype revision:** The mobile-first demo asks whether there is an issue. An all-clear check skips issue details; reporting an issue requires at least one reason, notes and a photo. Validate actual compliance and evidence requirements with stakeholders before a real pilot or release.
 
 ## MoSCoW scope
 
@@ -20,7 +20,7 @@
 
 - **Open the checklist from the coordinator's existing compliance workflow** → reach the task without searching through unrelated modules.
 - **Pre-fill available, trusted information from existing records** → reduce repetitive typing and time spent on the check.
-- **Clearly identify required fields and optional photo evidence** → coordinators know what must be completed in the demo.
+- **Show only relevant required fields** → an all-clear check skips issue details; reported issues require at least one reason, notes and photo evidence in the demo.
 - **Review and correct pre-filled values before submission** → prevent incorrect source data from becoming an inaccurate compliance record.
 - **Validate required information before accepting submission** → stop incomplete records while explaining what needs attention.
 - **Save a complete submitted record and confirm success only after it is saved** → coordinators can trust the check is recorded and move on.
@@ -31,7 +31,6 @@
 - **Show which values were pre-filled and which require coordinator confirmation** → make review faster and more intentional.
 - **Capture pilot events for checklist start, successful submission, failure, and abandonment** → interpret completion-time changes alongside workflow completion.
 - **Provide a concise confirmation summary with the saved record reference** → help coordinators resolve uncertainty and support follow-up.
-- **Offer optional mobile photo capture** → attach photo evidence when useful without blocking the demo flow.
 
 ### COULD HAVE · Polish or future enhancement
 
@@ -81,7 +80,7 @@ Let a fleet coordinator finish a required compliance check in minutes, not 14.6,
 
 ### Press release
 
-**RouteLogic makes compliance checks fast enough to finish.** Coordinators open a mobile-friendly, pre-filled checklist, review what RouteLogic already knows, complete what is missing, and submit. Photo evidence is optional in the prototype, and a check is confirmed only once it is saved in the demo.
+**RouteLogic makes compliance checks fast enough to finish.** Coordinators review a mobile-friendly, pre-filled checklist and choose whether there is an issue. An all-clear check skips issue details; a reported issue requires reasons, notes and a photo in the demo. A check is confirmed only once it is saved in the demo.
 
 Compliance logging is where coordinators now lose the most time: 14.6 minutes against a 3-minute benchmark. Only 48% of workflows reach a logged compliance check, and coordinators rate the experience 2.2/5 despite 77% using the checklist daily. The new checklist targets that bottleneck so coordinators can finish and move on, rather than falling back on workarounds.
 
@@ -105,7 +104,7 @@ Supporting signal: compliance-step completion, currently 48%.
 - Fields with no known value are empty and visibly required.
 
 **2. Trusted completion.** As a fleet coordinator, I want required fields checked before submission so that I don't submit a check that is later rejected or must be redone.
-- Submission is blocked while any required field is missing; a photo is optional in the demo.
+- Submission is blocked while any applicable required field is missing. In the demo, an issue requires at least one reason, notes and a photo; all-clear requires none of these.
 - Each problem is listed with a link to the affected field.
 - No record is marked submitted until validation passes.
 
@@ -119,13 +118,13 @@ Supporting signal: compliance-step completion, currently 48%.
 **Screen 1: Entry point (Compliance Checklist start)**
 - Page title and the stop, vehicle or shift being checked
 - Status badge: Not started / Draft
-- Count of pre-filled and required fields still needed
+- Summary of pre-filled details and checklist status
 - Primary button: Start checklist
 - Link: Cancel and return to dispatch
 
 **Screen 2: Feature core (Pre-filled checklist review)**
 - Form with pre-filled fields, each tagged "Pre-filled" or "Needs input"
-- Required-field markers and an optional photo capture control
+- Explicit all-clear / issue choice; for an issue, a multi-select reason list, notes and required photo capture
 - Inline validation messages and a summary of outstanding items
 - Progress counter, for example "9 of 12 required fields complete"
 - Primary button: Submit check (disabled until valid)
@@ -143,7 +142,7 @@ Supporting signal: compliance-step completion, currently 48%.
 1. The checklist opens from the coordinator's existing compliance workflow in one action.
 2. Every field with a known source value is pre-filled; no field is filled with an inferred or guessed value.
 3. Every pre-filled field is visibly labelled and editable.
-4. Submit stays disabled while any required field is missing, and lists every missing item; photo evidence is optional in the prototype.
+4. Submit stays disabled while any applicable required field is missing and lists every missing item. All-clear skips issue details; an issue requires at least one reason, notes and a photo in the demo.
 5. Success is displayed only after the record is saved, and shows a record reference.
 6. On a failed save, 100% of entered data is preserved and a Retry action is available.
 7. Retrying or double-clicking Submit creates exactly one record.
@@ -157,7 +156,9 @@ Supporting signal: compliance-step completion, currently 48%.
 | A field has no known value | Leave it empty and mark it "Needs input". |
 | Coordinator edits a pre-filled value | Keep the edit and mark the field as corrected. |
 | Required field is missing | Disable Submit and list what is outstanding. |
-| Coordinator taps the optional photo control | Request the phone camera where supported; otherwise allow the browser's image chooser. |
+| Coordinator selects all-clear | Hide issue-only fields and omit their data from the submitted summary. |
+| Coordinator reports an issue | Require at least one reason, notes and a photo; allow multiple reasons. |
+| Coordinator taps the photo control | Request the phone camera where supported; otherwise allow the browser's image chooser. |
 | All required items are complete | Enable Submit. |
 | Save succeeds | Show confirmation and a record reference. |
 | Save fails | Keep entries, show an error, and offer Retry. |
@@ -188,7 +189,8 @@ Supporting signal: compliance-step completion, currently 48%.
 | Unhappy path | Expected behavior |
 |---|---|
 | Source data is stale or wrong | Coordinator can correct it; corrections are visible in the confirmation summary. |
-| Optional photo is absent or capture is cancelled | Preserve the form and allow submission once required fields are complete. |
+| Issue photo is absent, removed or capture is cancelled | Preserve the form and block issue submission until a photo is attached. |
+| Coordinator changes an issue to all-clear | Hide issue details and exclude them from the submitted record; switching back before submission restores the draft details. |
 | Save fails or times out | Entries are preserved; retry is offered; no "saved" message is shown. |
 | Duplicate submission | A single record results. |
 | Browser refresh mid-check | Prototype may lose data; warn before leaving. |
@@ -198,7 +200,7 @@ Supporting signal: compliance-step completion, currently 48%.
 
 1. **Prefill, but never auto-attest.** The coordinator remains accountable. This protects record completeness and Manager Compliance CSAT even though it adds a review step.
 2. **Focus on one flow, not the dashboard.** Compliance logging is the largest time gap (14.6 vs 3 minutes), and the four-week pilot with two engineers cannot also support a redesign or neighbouring workflows.
-3. **Optional photo in the demo only.** Confirm evidence requirements with compliance stakeholders before any real deployment; the prototype does not establish regulatory obligations.
+3. **Conditional evidence in the demo only.** Require a photo for a reported issue, but not for all-clear. Confirm actual evidence requirements with compliance stakeholders before deployment; the prototype does not establish regulatory obligations.
 
 ### Evals
 

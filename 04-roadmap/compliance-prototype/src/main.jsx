@@ -4,17 +4,18 @@ import './style.css';
 
 // These fictional values stand in for existing records, not compliance findings.
 const source = { vehicle: 'QH-204', coordinator: 'Peter Griffin', shift: 'Morning · Quahog' };
-const initialForm = { ...source, inspection: '', notes: '', evidence: null };
+const initialForm = { ...source, inspection: '', reasons: [], notes: '', evidence: null };
+const reasons = ['Vehicle damage', 'Safety equipment issue', 'Documentation missing', 'Load or cargo issue', 'Other'];
 const labels = {
   vehicle: 'Vehicle ID',
   coordinator: 'Coordinator',
   shift: 'Shift',
   inspection: 'Inspection outcome',
+  reasons: 'Non-compliance reasons',
   notes: 'Inspection notes',
   evidence: 'Photo evidence',
 };
 const keys = Object.keys(labels);
-const requiredKeys = keys.filter((key) => key !== 'evidence');
 
 function warnOnExit(event) {
   event.preventDefault();
@@ -29,7 +30,13 @@ function App() {
   const [saveError, setSaveError] = useState(false);
   const [saved, setSaved] = useState(null);
 
-  const missing = requiredKeys.filter((key) => !form[key].trim());
+  const requiredKeys = ['vehicle', 'coordinator', 'shift', 'inspection',
+    ...(form.inspection === 'Issue reported' ? ['reasons', 'notes', 'evidence'] : [])];
+  const missing = requiredKeys.filter((key) => {
+    if (key === 'reasons') return form.reasons.length === 0;
+    if (key === 'evidence') return !form.evidence;
+    return !form[key].trim();
+  });
   const completed = requiredKeys.length - missing.length;
 
   function start() {
@@ -67,7 +74,10 @@ function App() {
     }
 
     // The prototype saves one record in React state only; it is not a real submission.
-    setSaved({ ...form, reference: 'DEMO-204-001', time: new Date().toLocaleString() });
+    const record = form.inspection === 'Issue reported'
+      ? form
+      : { ...form, reasons: [], notes: '', evidence: null };
+    setSaved({ ...record, reference: 'DEMO-204-001', time: new Date().toLocaleString() });
     setSaveError(false);
     setDraft(false);
     window.onbeforeunload = null;
@@ -98,7 +108,7 @@ function App() {
           <div>
             <p className="eyebrow">Daily dispatch / Compliance</p>
             <h1>Compliance checklist</h1>
-            <p className="muted">Review the details, add the missing information, and get back to dispatch.</p>
+            <p className="muted">A quick check before you get back on the road.</p>
           </div>
           <span className={`status ${screen === 'confirmation' ? 'status-success' : ''}`}>
             {screen === 'confirmation' ? 'Saved in demo' : screen === 'checklist' ? 'In progress' : draft ? 'Draft' : 'Not started'}
@@ -124,12 +134,12 @@ function App() {
               <div><p className="eyebrow">Today’s workflow</p><h2 id="entry-title">Ready to review?</h2></div>
               <span className="pill">Vehicle {form.vehicle || '—'}</span>
             </div>
-            <p className="muted">Known details are ready for review. Missing information must be entered by you.</p>
+            <p className="muted">Review your details, then tell us if there is anything to report.</p>
             <div className="overview">
               <div><span>Shift</span><strong>{form.shift || 'Not provided'}</strong></div>
               <div><span>Coordinator</span><strong>{form.coordinator || 'Not provided'}</strong></div>
               <div><span>Driver</span><strong>Brian Griffin</strong></div>
-              <div><span>Required fields</span><strong>{completed} of {requiredKeys.length} complete</strong></div>
+              <div><span>Checklist</span><strong>{draft ? 'Draft in progress' : 'Ready to start'}</strong></div>
             </div>
             <p className="hint">{draft ? 'Your draft is kept only while this page remains open.' : '3 fields are pre-filled from fictional existing records.'}</p>
             <div className="actions">
@@ -145,7 +155,7 @@ function App() {
               <div><p className="eyebrow">Compliance check</p><h2 id="review-title">Review and complete</h2></div>
               <span className="pill">{completed} of {requiredKeys.length} complete</span>
             </div>
-            <p className="muted">Review all pre-filled values. Required fields cannot be skipped; a photo is optional in this demo.</p>
+            <p className="muted">Review your details. If there's an issue, add the details and a photo.</p>
             <div className="progress" role="progressbar" aria-label="Required fields completed" aria-valuenow={completed} aria-valuemin={0} aria-valuemax={requiredKeys.length}>
               <span style={{ width: `${completed / requiredKeys.length * 100}%` }} />
             </div>
@@ -165,29 +175,45 @@ function App() {
                   <span className="field-note">{fieldStatus(key)}</span>
                 </div>
               ))}
-              <div className="field">
-                <label htmlFor="inspection">Inspection outcome <span className="required">Required</span></label>
-                <select id="inspection" value={form.inspection} onChange={(event) => update('inspection', event.target.value)} aria-required="true">
-                  <option value="">Select an outcome</option>
-                  <option value="No issues reported">No issues reported</option>
-                  <option value="Issue reported">Issue reported</option>
-                </select>
-                <span className="field-note">{fieldStatus('inspection')} · never pre-filled</span>
-              </div>
+              <fieldset className="field full choice-group" id="inspection">
+                <legend>Anything to report? <span className="required">Required</span></legend>
+                <p className="field-note">Choose the result of your inspection.</p>
+                {[
+                  ['No issues reported', 'All clear', 'Nothing to report'],
+                  ['Issue reported', 'Report an issue', 'Add details and photo evidence'],
+                ].map(([value, title, description]) => (
+                  <label className={`choice ${form.inspection === value ? 'selected' : ''}`} key={value}>
+                    <input type="radio" name="inspection" value={value} checked={form.inspection === value} onChange={() => update('inspection', value)} required />
+                    <span><strong>{title}</strong><small>{description}</small></span>
+                  </label>
+                ))}
+              </fieldset>
+              {form.inspection === 'Issue reported' && <>
+              <fieldset className="field full choice-group" id="reasons">
+                <legend>Non-compliance reasons <span className="required">Required</span></legend>
+                <p className="field-note">Select all that apply. These are example categories for the demo.</p>
+                {reasons.map((reason) => (
+                  <label className={`reason ${form.reasons.includes(reason) ? 'selected' : ''}`} key={reason}>
+                    <input type="checkbox" checked={form.reasons.includes(reason)} onChange={(event) => update('reasons', event.target.checked ? [...form.reasons, reason] : form.reasons.filter((item) => item !== reason))} />
+                    <span>{reason}</span>
+                  </label>
+                ))}
+              </fieldset>
               <div className="field full">
                 <label htmlFor="notes">Inspection notes <span className="required">Required</span></label>
-                <textarea id="notes" rows="3" value={form.notes} onChange={(event) => update('notes', event.target.value)} placeholder="Enter your observations" aria-required="true" />
+                <textarea id="notes" rows="3" value={form.notes} onChange={(event) => update('notes', event.target.value)} placeholder="Describe what you found" aria-required="true" />
                 <span className="field-note">{fieldStatus('notes')} · never pre-filled</span>
               </div>
               <div className="field full">
-                <span className="field-title">Photo evidence <span className="optional">Optional</span></span>
+                <span className="field-title">Photo evidence <span className="required">Required</span></span>
                 <label className="camera-button" htmlFor="evidence">
                   <span>{form.evidence ? 'Retake photo' : 'Take a photo'}</span>
-                  <input key={form.evidence ? 'attached' : 'empty'} id="evidence" type="file" accept="image/*" capture="environment" onChange={(event) => { if (event.target.files[0]) update('evidence', event.target.files[0]); }} />
+                  <input key={form.evidence ? 'attached' : 'empty'} id="evidence" type="file" accept="image/*" capture="environment" aria-required="true" onChange={(event) => { if (event.target.files[0]) update('evidence', event.target.files[0]); }} />
                 </label>
                 <span className="field-note">{form.evidence ? `Attached: ${form.evidence.name}` : 'Your phone may open its camera or offer a photo chooser. Photo stays in this browser session.'}</span>
                 {form.evidence && <button className="text-button remove-photo" type="button" onClick={() => update('evidence', null)}>Remove photo</button>}
               </div>
+              </>}
             </div>
 
             <div className="demo-control">
@@ -213,10 +239,10 @@ function App() {
             <div className="reference"><div><span>Record reference</span><strong>{saved.reference}</strong></div><div><span>Submitted</span><strong>{saved.time}</strong></div></div>
             <h3>Submission summary</h3>
             <dl className="summary">
-              {keys.map((key) => (
+              {keys.filter((key) => saved.inspection === 'Issue reported' || !['reasons', 'notes', 'evidence'].includes(key)).map((key) => (
                 <div key={key}>
                   <dt>{labels[key]}</dt>
-                  <dd>{key === 'evidence' ? saved.evidence?.name || 'No photo attached' : saved[key]} {key in source && saved[key] !== source[key] && <span className="corrected">Corrected</span>}</dd>
+                  <dd>{key === 'evidence' ? saved.evidence.name : key === 'reasons' ? saved.reasons.join(', ') : saved[key]} {key in source && saved[key] !== source[key] && <span className="corrected">Corrected</span>}</dd>
                 </div>
               ))}
             </dl>

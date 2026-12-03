@@ -7,7 +7,7 @@
 
 **Feature:** One-Click Compliance Checklist. **Audience:** fleet coordinators who complete compliance checks at the three pilot accounts, with fleet and compliance managers as secondary stakeholders.
 
-**Evidence and status:** Module 3 identified a 14.6-minute average compliance check against a 3-minute benchmark, 48% compliance-step completion, and coordinator Compliance CSAT of 2.2/5. The Module 5 experimentation plan has no recorded results or ship decision. The current checklist is a **prototype**, not a released product; this is a proposed pilot launch, contingent on experiment results and validation of real compliance requirements.
+**Evidence and status:** Module 3 identified a 14.6-minute average compliance check against a 3-minute benchmark, 48% compliance-step completion, and coordinator Compliance CSAT of 2.2/5. The Module 5 plan is a **proposed phased rollout**; no pilot results or ship decision are recorded yet. The current checklist is a **prototype**, not a released product; a pilot launch depends on readiness checks and validation of real compliance requirements.
 
 ### Goal and launch size
 
@@ -41,9 +41,9 @@
 
 The existing pilot window is **four weeks across three accounts**; the schedule below is proposed and starts only after the experiment and compliance readiness are reviewed.
 
-1. **Phase 1 — Beta preparation (before pilot):** Review M5 findings and decide whether to proceed; validate compliance requirements, recruit accounts, establish baselines, instrument events and prepare assets.
-2. **Phase 2 — Launch moment (pilot week 1):** Enable the feature for eligible coordinators, run the CS kickoff, show the in-app message and share the demo and release note.
-3. **Phase 3 — Post-launch (pilot weeks 2–4):** Review reach, use, completion time and guardrails weekly; gather coordinator feedback and make a pilot decision at the end of week 4.
+1. **Phase 1 — Beta preparation (before pilot):** Confirm readiness; validate compliance requirements, recruit accounts, establish baselines, instrument events and prepare assets.
+2. **Phase 2 — Launch moment (pilot week 1):** Begin the phased rollout with a limited coordinator group in the first account, run the CS kickoff, show the in-app message and share the demo and release note.
+3. **Phase 3 — Post-launch (pilot weeks 2–4):** Expand in stages across the three accounts only after reviewing usage, completion time and guardrails; gather coordinator feedback and make a pilot decision at the end of week 4.
 
 ## Success dashboard
 

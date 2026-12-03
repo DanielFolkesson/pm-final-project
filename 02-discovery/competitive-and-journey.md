@@ -1,61 +1,65 @@
 # Competitive Analysis & Journey Map
 
-> **Module 2 · Lab 2 — ★ Deliverable 2.** Repo file `02-discovery/competitive-and-journey.md` — part of your submission.
-> Do the lab in the **Module 2 · Exercise 2 Guide** (linked from the Module 2 deck), then click **⬇ Download .md** — it saves as this exact file. Commit it here.
-> It becomes the **Competitive Analysis & Journey Map** slide of your Module 6 final deck. Builds on your `ai-synthesis.md` and your Module 1 `problem-hook.md`.
+> **Module 2 · Lab 2 — ★ Deliverable 2.** This journey was refocused after Module 3 analytics identified coordinator compliance as the Velocity priority. The earlier discovery focused on drivers and proof of delivery.
 
-## Responses
+## Persona and problem
 
-- **Role, who are you solving for?:** A delivery driver executing routes and recording deliveries.
-- **Goal, what is this user ultimately trying to achieve?:** Complete deliveries quickly and trust that proof of delivery is recorded.
-- **Friction, the main barrier (moment of misery) stopping them:** A failed proof-of-delivery upload leaves the driver unsure whether completion was recorded, creating duplicate effort.
-- **External tools the user is forced to use:** The synthesis identifies paper manifests, screenshots, phone calls, and external tools as general backups for system failures. It does not specify which are used after a proof-of-delivery failure.
-- **The process, the 3–5 manual steps they take:** The documented sequence is an attempted upload, failure and uncertainty, then duplicate effort. The exact manual recovery steps are not specified.
-- **Core frustration, where the process feels most "broken":** The driver cannot confidently move on without knowing whether proof reached the system.
-- **The evidence, a quote or behavior from the research:** The synthesis reports failed proof-of-delivery uploads, manual backups, and calls used to compensate for system failures.
-- **Journey map, a shareable link or the map file you committed:** The future-state map is below.
+- **Role:** Fleet coordinator responsible for dispatch and compliance checks.
+- **Goal:** Complete a required compliance check quickly and accurately, then return to dispatch confident the record is saved.
+- **Moment of misery:** Compliance logging takes an average of **14.6 minutes**, compared with a **3-minute benchmark**. Of opened workflows, **71%** reach route assignment and **48%** reach logged compliance.
+- **Business context:** Coordinator Compliance CSAT is **2.2/5**; four of five accounts cite complexity as a churn reason. The impact of this feature on retention remains unproven.
+- **Research limits:** The Module 2 interviews document driver and dispatcher workarounds, including paper, screenshots and calls, but do not establish which workarounds coordinators use specifically for compliance. No coordinator-specific observations, step timings or verbatim quotes are recorded.
 
-## Future-state journey: proof of delivery
+## Current journey: what we know and need to learn
 
-**Strategy:** Make everyday work faster and dependable while preserving enterprise compliance and reporting. This map is a proposed experience, not a description of current functionality.
+The overall time and funnel figures are measured, but the activity breakdown below is a **working hypothesis**, not an observed or timed journey. The data does not show which individual activity consumes the 14.6 minutes or why workflows drop off.
+
+| Stage | Coordinator's job | Evidence / open question |
+|---|---|---|
+| 1. Begin dispatch | Progress through the workflow toward compliance. | 71% of opened workflows reach route assignment; observe how coordinators find and start the check. |
+| 2. Complete the check | Enter the information needed for a compliance record. | Average check time is 14.6 minutes; observe which fields, lookups or other activities cause delays and whether information is re-entered. |
+| 3. Resolve issues | Handle any problems discovered during inspection. | Validate which issues, notes and evidence are required, how often they occur, and how they are recorded. |
+| 4. Submit and continue | Save a complete record and return to dispatch. | 48% of opened workflows reach logged compliance; investigate why some do not, and whether saving or handoff adds friction. |
+
+## Future-state journey: One-Click Compliance Checklist
+
+This is the **proposed prototype flow**, not an observed current workflow or a claim that the solution meets real compliance requirements.
 
 ```mermaid
 flowchart LR
-    A["1. Open stop<br/>Find completion quickly"] --> B["2. Capture proof<br/>Attach proof to delivery"]
-    B --> C["3. Submit<br/>Save and retry if upload fails"]
-    C --> D["4. Confirm and continue<br/>See recorded status"]
-    D --> E["Dispatcher sees synchronized status"]
+    A["1. Open checklist"] --> B["2. Review and correct pre-filled details"]
+    B --> C{"Anything to report?"}
+    C -->|"No"| D["3. Submit all-clear"]
+    C -->|"Yes"| E["3. Select reasons, add notes and photo"]
+    E --> F["Submit issue"]
+    D --> G["4. Confirm and return to dispatch"]
+    F --> G
 ```
 
-1. **Open stop**
-   - **User action:** Open the current stop → Find delivery completion quickly.
-   - **Internal state:** See the next action → Feel focused.
-   - **Pain point addressed:** Surface the common task → Reduce navigation.
-2. **Capture proof**
-   - **User action:** Attach proof to the delivery → Avoid separate records.
-   - **Internal state:** See proof attached → Feel assured.
-   - **Pain point addressed:** Keep proof with the delivery → Reduce manual backups.
-3. **Submit**
-   - **User action:** Submit proof; save failed uploads for retry → Avoid repeating work.
-   - **Internal state:** See pending status → Understand proof is not yet recorded centrally.
-   - **Pain point addressed:** Preserve failed uploads → Prevent lost effort.
-4. **Confirm and continue**
-   - **User action:** See recorded confirmation → Move to the next stop.
-   - **Internal state:** Know proof reached the system → Trust completion.
-   - **Pain point addressed:** Distinguish pending from recorded → Reduce uncertainty.
+| Stage | Proposed coordinator experience | Intended benefit to validate |
+|---|---|---|
+| 1. Open checklist | Start the check from the compliance workflow. | Reach the task without searching through unrelated modules. |
+| 2. Review details | Review and correct known pre-filled values; select whether there is an issue. | Reduce unnecessary typing without assuming the check is compliant. |
+| 3. Complete and submit | If all clear, skip issue details. If reporting an issue, select one or more reasons, add notes and a photo; submit when required demo fields are complete. | Avoid unnecessary steps while capturing information relevant to an issue. |
+| 4. Confirm and continue | See a saved confirmation and summary, or a failure message with entries preserved for retry. | Know the result and continue without re-entering work. |
 
-The proposed experience confirms recording only after the system accepts the proof. Pending or failed uploads remain visible for retry; once recorded, delivery status is synchronized with dispatchers.
+The prototype uses fictional data and saves only in memory. Its issue categories and photo rule are illustrative; actual fields, evidence obligations and auditability must be validated before a real pilot.
 
-## Advantages over manual workarounds
+## Advantages over current work to validate
 
-- **Integrated capture:** Keep proof with the delivery → Reduce paperwork and duplicate entry.
-- **Clear status:** Show pending and recorded states → Reduce uncertainty and confirmation calls.
-- **Shared visibility:** Synchronize delivery status → Reduce reliance on separate records.
+- **Less repetition:** Prefill known information rather than asking the coordinator to enter it again, if observation confirms that re-entry is a meaningful source of delay.
+- **Relevant steps only:** Skip issue details for an all-clear check without weakening actual compliance requirements.
+- **Clear outcome:** Show confirmation after a successful save, or preserve entries and offer retry on failure.
 
-These are benefits to validate, not measured results. Faster, more dependable workflows may improve trust and adoption and reduce retention risk; the effect on customer renewals and revenue remains a hypothesis.
+These are proposed benefits, not measured results. The pilot target is to reduce average check time toward **7.3 minutes or less**, improve completion and maintain record completeness and Manager Compliance CSAT of **3.9/5 or higher**.
+
+## Research needed before rollout
+
+Observe coordinators at the pilot accounts completing real checks, including all-clear and issue cases. Time each activity and record lookups, corrections, evidence capture, submission failures and any workarounds without assuming they occur. Validate requirements with compliance stakeholders, then use the findings to refine the journey and assess whether prefill addresses the actual bottleneck.
 
 ## Sources
 
 - [Problem Hook & Value Proposition](../01-product-thinking/problem-hook.md)
-- [Strategic Discovery Map](../01-product-thinking/strategic-map.md)
 - [AI Synthesis, Product Health & Insights Summary](ai-synthesis.md)
+- [Hypothesis & Metrics](../03-analytics/hypothesis-and-metrics.md)
+- [PRD & Prototype](../04-roadmap/prd-and-prototype.md)

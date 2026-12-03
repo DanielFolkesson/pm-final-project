@@ -2,63 +2,74 @@
 
 ## Strategic crisis
 
-RouteLogic's enterprise reporting and operational capabilities are valuable, but drivers and dispatchers struggle to trust and use the product during daily operations. If this continues over the next 12 months, customers may move to simpler competitors, putting renewals, new business, revenue, and market share at risk.
+RouteLogic's enterprise reporting and compliance capabilities are valuable, but its heaviest daily users struggle to complete core work quickly. Fleet coordinators use the product daily (77%), yet each compliance check takes **14.6 minutes against a 3-minute benchmark**, coordinators rate compliance **2.2/5**, and coordinator NPS has fallen **30 points**. Four of five accounts cite complexity as a churn reason. If nothing changes over the next 12 months, customers may move to simpler competitors, putting renewals, new business, revenue and market share at risk.
+
+## What changed after analytics
+
+Module 1 and 2 discovery focused on drivers: crashes, offline access and failed proof-of-delivery uploads. Module 3 analytics showed that the largest measurable time sink is **coordinator compliance logging**. Workflow completion falls from 71% after route assignment to 48% at the compliance step, the steepest drop in the funnel. The strategy therefore makes the coordinator the primary persona and treats driver reliability as a supporting theme.
 
 ## People and jobs
 
-| Who | Job to be done | Current pain |
-|---|---|---|
-| Delivery drivers | Start routes, complete deliveries, and record proof of delivery quickly and accurately. | Crashes, unreliable offline access, failed uploads, and too many steps make critical work difficult to complete with confidence. |
-| Dispatchers / fleet coordinators | Coordinate routes and respond to changes using current operational information. | Delayed route changes and status updates leave drivers and dispatchers working from different information. |
-| Enterprise stakeholders | Maintain efficient operations and dependable reporting. | Frontline workarounds and low adoption threaten the value of the system of record, despite strong administrative capabilities. |
+| Priority | Who | Job to be done | Current pain |
+|---|---|---|---|
+| **Primary** | Fleet coordinators | Assign routes, complete compliance checks and hand off shifts accurately. | Compliance checks take 14.6 min (benchmark: 3 min), re-entering data the system already holds; many workflows stall at this step. |
+| Secondary | Delivery drivers | Start routes, complete deliveries and record proof of delivery. | Crashes, unreliable offline access and failed uploads make work hard to complete with confidence. |
+| Stakeholder | Fleet and compliance managers | Rely on complete, audit-ready records and operational visibility. | Slow or abandoned compliance steps and offline workarounds weaken the system of record. |
 
 ## Evidence-to-outcome map
 
 ```mermaid
 flowchart TD
-    A["Reliability failures: crashes, offline access and uploads"]
-    B["Delayed route changes and status updates"]
-    C["Multi-screen tasks and hard-to-find actions"]
-    D["Complex navigation and onboarding"]
-    E["Route recommendations miss real-world conditions"]
-    A --> F["Drivers and dispatchers cannot consistently trust or easily use core workflows"]
+    A["Compliance check: 14.6 min vs. 3-min benchmark"]
+    B["Completion drops 71% to 48% at compliance"]
+    C["Re-entering data the system already holds"]
+    D["Reliability and sync issues for drivers"]
+    A --> F["Coordinators cannot complete daily compliance work quickly"]
     B --> F
     C --> F
-    D --> F
-    E --> F
-    F --> G["Paper, screenshots, calls, external tools and manual route overrides"]
-    G --> H["Lower adoption and less dependable operational visibility"]
-    H --> I["Risk to customer retention, new business and revenue"]
-    J["Strategic bet: make common tasks faster and dependable while keeping teams synchronized"] --> K["Greater frontline trust and adoption"]
-    K --> L["Fewer workarounds and more reliable operational visibility"]
-    L --> M["Support enterprise retention and competitive position"]
+    D --> G
+    F --> G["Paper, screenshots, calls and external tools"]
+    G --> H["Low compliance CSAT (2.2/5) and NPS down 30 points"]
+    H --> I["Churn risk: 4 of 5 accounts cite complexity"]
+    J["Bet: pre-filled one-click compliance checklist"] --> K["Average check time 14.6 min to 7.3 min or less"]
+    K --> L["More workflows completed; fewer workarounds"]
+    L --> M["Stronger retention and competitive position"]
 ```
 
-The upper path summarizes the discovery evidence and its potential business consequences. The lower path is a **hypothesis**, not a proven causal outcome.
+The upper path summarizes the evidence. The lower path is a **hypothesis**, not a proven causal outcome.
 
 ## Discovery themes and priorities
 
-1. **Reliability and trust:** Route-loss crashes, unreliable offline access, and failed proof-of-delivery uploads disrupt mission-critical work. Users maintain paper manifests and screenshots as backups.
-2. **Synchronization and visibility:** Route reassignments and notifications may not reach drivers promptly, while dispatcher status information can lag. Teams compensate with calls and other communication channels.
-3. **Core workflow efficiency:** Completing deliveries takes multiple screens, and frequent actions are difficult to find. Users prioritize speed and simplicity over additional functionality.
-4. **Product complexity and onboarding:** Feature density obscures essential actions and makes it harder for new users to become productive.
-5. **Routing accuracy:** Recommendations can miss closures, access restrictions, and local knowledge, prompting drivers to override routes.
-
-Reliability, synchronization, and high-frequency workflow friction are the immediate strategic focus: they directly undermine trust and the ability to execute daily work. Complexity and routing accuracy remain important related opportunities.
+1. **Compliance workflow efficiency (focus):** The compliance step is slow, repetitive and where completion drops most. This is the Velocity pilot focus.
+2. **Reliability and trust (supporting):** Crashes, offline gaps and failed uploads push drivers toward paper manifests and screenshots.
+3. **Synchronization and visibility (supporting):** Delayed route changes and status updates lead to calls and side channels.
+4. **Complexity and onboarding (later):** Feature density hides essential actions and slows new users.
+5. **Routing accuracy (later):** Recommendations miss closures and local knowledge, prompting manual overrides.
 
 ## Problem hook
 
-RouteLogic risks losing customers and revenue because frontline teams cannot trust or quickly complete common logistics tasks, forcing them to rely on workarounds outside the product.
+RouteLogic risks losing enterprise accounts because fleet coordinators, its heaviest daily users, spend nearly five times the benchmark on every compliance check, and half of the workflows they open stall at that step.
 
 ## Strategic bet and value proposition
 
-**Bet:** If RouteLogic makes common route-execution tasks faster and dependable, while keeping drivers and dispatchers synchronized, frontline trust and adoption will improve, workarounds will decline, and enterprise customers will have stronger reasons to stay.
+**Bet:** If coordinators get a pre-filled compliance checklist they only review and attest, average compliance-check time will fall from 14.6 minutes to 7.3 minutes or less, and more workflows will complete the compliance step, within a 4-week pilot across 3 accounts.
 
-**Value proposition:** RouteLogic helps fleet coordinators complete their most common logistics tasks in seconds instead of minutes, reducing operational delays while maintaining the enterprise-grade compliance and reporting their businesses depend on. Drivers also need reliable, simple execution of the tasks that keep those operations moving.
+**Value proposition:** RouteLogic Velocity gives fleet coordinators pre-filled compliance checks that take minutes instead of a quarter of an hour, while keeping the complete, audit-ready records enterprises depend on.
 
-The seconds-versus-minutes improvement and its effect on adoption and retention are goals to validate, not measured results.
+## Metrics
+
+| Type | Metric | Baseline | Target (hypothesis) |
+|---|---|---|---|
+| Primary | Average compliance-check time | 14.6 min | 7.3 min or less |
+| Supporting | Compliance-step completion (% of opened workflows) | 48% | Increase |
+| North star | Coordinator workaround time per day | To be measured per role | Decrease |
+| Guardrail | Manager Compliance CSAT | 3.9/5 | 3.9/5 or higher |
+| Guardrail | Compliance record completeness | — | No decline |
+
+**Caveats:** The 31 minutes a day of workaround time is not yet confirmed as coordinator-specific. All targets are hypotheses, not results.
 
 ## Sources
 
 - [Problem Hook & Value Proposition](problem-hook.md)
 - [AI Synthesis, Product Health & Insights Summary](../02-discovery/ai-synthesis.md)
+- [Hypothesis & Metrics](../03-analytics/hypothesis-and-metrics.md)

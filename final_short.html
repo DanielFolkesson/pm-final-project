@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RouteLogic Velocity · Executive Summary</title>
+  <style>
+    :root{color-scheme:dark;--bg:#07162c;--panel:#102740;--text:#f4f8fc;--muted:#b4c4d2;--accent:#75d7c1;--line:#29465b}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-snap-type:y proximity}
+    body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    a{color:#9be7d6}
+    a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+    .slide{scroll-snap-align:start;min-height:100vh;display:flex;align-items:center;padding:clamp(32px,6vw,80px) max(24px,calc((100vw - 1100px)/2));background:radial-gradient(ellipse at 85% 5%,#1d666046,transparent 48%),var(--bg);border-bottom:1px solid var(--line)}
+    .content{width:100%;max-width:1100px}
+    .eyebrow{color:var(--accent);font-size:.8rem;font-weight:750;letter-spacing:.13em;text-transform:uppercase;margin:0 0 15px}
+    h1,h2,h3,p{margin-top:0}
+    h1{font-size:clamp(3.2rem,7vw,6rem);line-height:1;letter-spacing:-.05em;margin-bottom:24px}
+    h2{font-size:clamp(2rem,4vw,3.8rem);line-height:1.12;letter-spacing:-.04em;margin-bottom:20px;max-width:950px}
+    h3{font-size:1.05rem;margin-bottom:8px;color:#c5f3e8}
+    .lede{font-size:clamp(1.15rem,2vw,1.55rem);color:var(--muted);max-width:850px}
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:26px 0}
+    .card{padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+    .card p:last-child{margin-bottom:0}
+    .metric{display:block;color:var(--accent);font-size:clamp(2rem,4vw,3.4rem);font-weight:800;line-height:1.1;margin-bottom:8px}
+    .small{font-size:.88rem;color:var(--muted)}
+    .note{border-left:3px solid var(--accent);padding-left:16px;color:var(--muted);max-width:900px}
+    ul{padding-left:1.25em;max-width:900px}
+    li{margin:10px 0}
+    .flow{display:flex;align-items:stretch;gap:12px;flex-wrap:wrap;margin:25px 0}
+    .flow .card{flex:1 1 190px}
+    .flow .card strong{display:block;color:var(--accent);margin-bottom:7px}
+    .button{display:inline-block;background:var(--accent);color:#082b2b;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:750}
+    .nav{position:fixed;bottom:16px;right:16px;z-index:2;display:flex;gap:8px}
+    .nav button{width:44px;height:44px;border:1px solid #6c8493;border-radius:10px;background:#102740;color:#fff;font-size:1.3rem;cursor:pointer}
+    .nav button:disabled{opacity:.35;cursor:not-allowed}
+    @media(max-width:600px){.slide{padding:32px 20px 82px;align-items:flex-start}.cards{grid-template-columns:1fr 1fr}.card{padding:15px}.flow{display:grid;grid-template-columns:1fr 1fr}.flow .card{min-width:0}}
+    @media(max-width:370px){.cards,.flow{grid-template-columns:1fr}}
+    @media print{html{scroll-snap-type:none}.slide{break-after:page;min-height:0;padding:24px}.nav{display:none}}
+  </style>
+</head>
+<body>
+<main>
+  <section class="slide" id="slide-1">
+    <div class="content">
+      <p class="eyebrow">Product Management Foundations · Executive Summary</p>
+      <h1>RouteLogic<br>Velocity</h1>
+      <p class="lede">A faster compliance checklist for fleet coordinators.</p>
+      <p>Daniel Folkesson</p>
+    </div>
+  </section>
+
+  <section class="slide" id="slide-2">
+    <div class="content">
+      <p class="eyebrow">01 · The problem</p>
+      <h2>Complexity puts enterprise accounts at risk.</h2>
+      <p class="lede">Coordinators spend too long completing compliance checks, while RouteLogic risks losing customers to simpler alternatives.</p>
+      <div class="cards">
+        <div class="card"><span class="metric">14.6 min</span>Average compliance check, versus a 3-minute benchmark.</div>
+        <div class="card"><span class="metric">4 of 5</span>Accounts cite complexity as a churn reason.</div>
+        <div class="card"><span class="metric">−30</span>Point change in coordinator NPS.</div>
+      </div>
+      <p class="small">The effect of the proposed feature on retention and revenue remains to be validated.</p>
+    </div>
+  </section>
+
+  <section class="slide" id="slide-3">
+    <div class="content">
+      <p class="eyebrow">02 · The coordinator</p>
+      <h2>Daily use does not mean the experience works.</h2>
+      <div class="cards">
+        <div class="card"><span class="metric">77%</span>Of coordinators use the Compliance Checklist daily.</div>
+        <div class="card"><span class="metric">2.2/5</span>Coordinator Compliance CSAT.</div>
+        <div class="card"><span class="metric">71% → 48%</span>Of opened workflows reach route assignment, then logged compliance.</div>
+      </div>
+      <p class="note">Goal: complete a required check quickly and accurately, then return to dispatch confident the record is saved.</p>
+    </div>
+  </section>
+
+  <section class="slide" id="slide-4">
+    <div class="content">
+      <p class="eyebrow">03 · The evidence gap</p>
+      <h2>The bottleneck is clear. Its causes need observation.</h2>
+      <p class="lede">The data identifies the slow step, but does not show how the 14.6 minutes are spent or why workflows drop off.</p>
+      <ul>
+        <li>Observe coordinators completing both all-clear and issue checks.</li>
+        <li>Time field entry, lookups, corrections, evidence capture and submission.</li>
+        <li>Validate actual compliance requirements and any workarounds with users and stakeholders.</li>
+      </ul>
+      <p class="small">The earlier research focused on drivers and dispatchers; coordinator-specific steps and workarounds are not yet confirmed.</p>
+    </div>
+  </section>
+
+  <section class="slide" id="slide-5">
+    <div class="content">
+      <p class="eyebrow">04 · The product bet</p>
+      <h2>One-Click Compliance Checklist</h2>
+      <p class="lede">Pre-fill known information so coordinators can review and correct it, rather than re-enter it.</p>
+      <div class="flow">
+        <div class="card"><strong>1 · Open</strong>Start the checklist.</div>
+        <div class="card"><strong>2 · Review</strong>Check and correct pre-filled details.</div>
+        <div class="card"><strong>3 · Report</strong>All clear, or add issue reasons, notes and a photo.</div>
+        <div class="card"><strong>4 · Confirm</strong>Submit and see the result.</div>
+      </div>
+      <p class="small">The conditional photo rule is for the demo only; production requirements need validation.</p>
+      <a class="button" href="04-roadmap/compliance-prototype/compliance-checklist.html">Open the standalone prototype →</a>
+    </div>
+  </section>
+
+  <section class="slide" id="slide-6">
+    <div class="content">
+      <p class="eyebrow">05 · Hypothesis and measures</p>
+      <h2>Cut the time without weakening compliance.</h2>
+      <div class="cards">
+        <div class="card"><h3>Primary target</h3><span class="metric">≤ 7.3 min</span>Average completed check, from 14.6 minutes.</div>
+        <div class="card"><h3>Supporting signal</h3><span class="metric">↑ 48%</span>Improve the share of opened workflows reaching logged compliance.</div>
+        <div class="card"><h3>Guardrails</h3><p>No decline in record completeness; Manager Compliance CSAT remains at or above <strong>3.9/5</strong>.</p></div>
+      </div>
+      <p class="small">Targets are proposed, not results. Report completion alongside time so abandoned checks cannot hide behind a faster average.</p>
+    </div>
+  </section>
+
+  <section class="slide" id="slide-7">
+    <div class="content">
+      <p class="eyebrow">06 · Roadmap and scope</p>
+      <h2>Focus the team on the core friction.</h2>
+      <div class="cards">
+        <div class="card"><h3>Now · Pilot</h3><p>Build and validate the pre-filled checklist with three accounts.</p></div>
+        <div class="card"><h3>Next · Conditional release</h3><p>Expand only if pilot outcomes and guardrails support it.</p></div>
+        <div class="card"><h3>Later</h3><p>Revisit a progress indicator and training if feedback shows a need.</p></div>
+      </div>
+      <p class="note">Team: 2 engineers, 1 designer and 1 CS lead. Broad dashboard redesign and AI reporting are out of scope.</p>
+    </div>
+  </section>
+
+  <section class="slide" id="slide-8">
+    <div class="content">
+      <p class="eyebrow">07 · Validation plan</p>
+      <h2>Phase in the new flow. Learn before expanding.</h2>
+      <div class="flow">
+        <div class="card"><strong>Before rollout</strong>Set baselines and validate compliance and measurement readiness.</div>
+        <div class="card"><strong>First group</strong>Introduce the flow to a limited group in the first account.</div>
+        <div class="card"><strong>Expand in stages</strong>Review usage, completion and guardrails across three accounts over four weeks.</div>
+        <div class="card"><strong>Decide</strong>Scale, iterate or stop after reviewing the pilot.</div>
+      </div>
+      <p class="small">No A/B test. Before-and-after results from three accounts are directional, not proof of causation. The pilot has not run yet.</p>
+    </div>
+  </section>
+
+  <section class="slide" id="slide-9">
+    <div class="content">
+      <p class="eyebrow">08 · Launch plan</p>
+      <h2>Reach coordinators where they already work.</h2>
+      <p class="lede">A targeted, tier M launch focused first on awareness, then on use.</p>
+      <div class="cards">
+        <div class="card"><h3>In-app message</h3><p>Introduce the checklist at first use.</p></div>
+        <div class="card"><h3>CS kickoff</h3><p>Support pilot accounts and gather feedback.</p></div>
+        <div class="card"><h3>Release notes + demo</h3><p>Equip account managers and enterprise stakeholders.</p></div>
+      </div>
+      <p class="small">Proposed pilot targets: reach 80% of eligible coordinators in two weeks and have 50% start the checklist in four weeks.</p>
+    </div>
+  </section>
+
+  <section class="slide" id="slide-10">
+    <div class="content">
+      <p class="eyebrow">09 · Decision</p>
+      <h2>Expand only when speed, completion and quality improve together.</h2>
+      <div class="cards">
+        <div class="card"><h3>Expand</h3><p>Usage and completion improve, time trends toward 7.3 minutes or less, and guardrails hold.</p></div>
+        <div class="card"><h3>Iterate</h3><p>Investigate low use or completion; improve the workflow or support.</p></div>
+        <div class="card"><h3>Pause</h3><p>Investigate declining record completeness or Manager Compliance CSAT below 3.9/5.</p></div>
+      </div>
+      <p class="note">Current status: prototype only. Compliance requirements, production readiness and pilot results remain to be confirmed.</p>
+    </div>
+  </section>
+</main>
+<nav class="nav" aria-label="Slide navigation">
+  <button type="button" id="previous" aria-label="Previous slide">←</button>
+  <button type="button" id="next" aria-label="Next slide">→</button>
+</nav>
+<script>
+  const slides = [...document.querySelectorAll('.slide')];
+  const previous = document.querySelector('#previous');
+  const next = document.querySelector('#next');
+  let current = Math.max(0, slides.findIndex(slide => slide.id === location.hash.slice(1)));
+  function updateButtons() {
+    previous.disabled = current === 0;
+    next.disabled = current === slides.length - 1;
+  }
+  function go(index) {
+    current = Math.max(0, Math.min(index, slides.length - 1));
+    slides[current].scrollIntoView({behavior: 'smooth'});
+    updateButtons();
+  }
+  previous.addEventListener('click', () => go(current - 1));
+  next.addEventListener('click', () => go(current + 1));
+  document.addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey || /^(INPUT|TEXTAREA|SELECT|BUTTON|A)$/.test(event.target.tagName)) return;
+    if (event.key === 'ArrowRight') { event.preventDefault(); go(current + 1); }
+    if (event.key === 'ArrowLeft') { event.preventDefault(); go(current - 1); }
+  });
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        current = slides.indexOf(entry.target);
+        updateButtons();
+      }
+    }
+  }, {threshold: 0.5});
+  slides.forEach(slide => observer.observe(slide));
+  updateButtons();
+</script>
+</body>
+</html>
